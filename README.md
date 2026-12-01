@@ -11,12 +11,13 @@ news. Analysis only — not financial advice, not a signal service, no trading.
 
 | Panel | What it does |
 |---|---|
-| Ticker tape | Live prices: gold, EUR/USD, GBP/USD, USD/JPY, US30, NAS100, SPX500, US oil, BTC, ETH |
+| Ticker tape | Live prices: gold, EUR/USD, GBP/USD, USD/JPY, US30, NAS100, SPX500, US oil, BTC, ETH, SOL, XRP, DOGE, ADA, LINK, BNB, LTC, AVAX |
 | Advanced chart | Full TradingView chart (Web Component, Oct 2026 format). Symbol + timeframe switcher; search any symbol inside the chart |
 | Direction — Technical Summary | TradingView buy/sell summary from oscillators + moving averages |
 | Symbol Info & News | Key facts + TradingView news for the selected symbol |
 | Market Overview | Forex / indices / commodities / crypto watchlists with mini charts |
 | Forex Screener | Sortable forex screener (overview, performance, oscillators) |
+| Cryptocurrency Market | Sortable crypto screener (overview, performance, oscillators) — BTC, ETH, SOL, XRP, DOGE, ADA, LINK, BNB, LTC, AVAX and more |
 | Economic Calendar | High/medium/low impact events, US/EU/UK/JP/AU/CA/CH/CN/ZA |
 | Market News | Free InstNews API (44 financial RSS sources, no key) with Google News RSS fallback; tabs for forex, indices, gold & oil, crypto |
 | Pine Scripts | Three original Pine Script v6 indicators with copy buttons |

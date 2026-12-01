@@ -38,7 +38,15 @@
         { "proName": "TVC:SPX", "title": "SPX500" },
         { "proName": "TVC:USOIL", "title": "US Oil" },
         { "proName": "BITSTAMP:BTCUSD", "title": "Bitcoin" },
-        { "proName": "BITSTAMP:ETHUSD", "title": "Ethereum" }
+        { "proName": "BITSTAMP:ETHUSD", "title": "Ethereum" },
+        { "proName": "BINANCE:SOLUSDT", "title": "Solana" },
+        { "proName": "BINANCE:XRPUSDT", "title": "XRP" },
+        { "proName": "BINANCE:DOGEUSDT", "title": "Dogecoin" },
+        { "proName": "BINANCE:ADAUSDT", "title": "Cardano" },
+        { "proName": "BINANCE:LINKUSDT", "title": "Chainlink" },
+        { "proName": "BINANCE:BNBUSDT", "title": "BNB" },
+        { "proName": "BINANCE:LTCUSDT", "title": "Litecoin" },
+        { "proName": "BINANCE:AVAXUSDT", "title": "Avalanche" }
       ],
       "colorTheme": "dark",
       "isTransparent": true,
@@ -118,7 +126,7 @@
             { "s": "TVC:UKOIL" }, { "s": "TVC:NGAS" }
           ]},
           { "title": "Crypto", "symbols": [
-            { "s": "BITSTAMP:BTCUSD" }, { "s": "BITSTAMP:ETHUSD" }, { "s": "BINANCE:SOLUSDT" }
+            { "s": "BITSTAMP:BTCUSD" }, { "s": "BITSTAMP:ETHUSD" }, { "s": "BINANCE:SOLUSDT" }, { "s": "BINANCE:XRPUSDT" }, { "s": "BINANCE:DOGEUSDT" }, { "s": "BINANCE:ADAUSDT" }, { "s": "BINANCE:LINKUSDT" }, { "s": "BINANCE:BNBUSDT" }, { "s": "BINANCE:LTCUSDT" }, { "s": "BINANCE:AVAXUSDT" }
           ]}
         ]
       }
@@ -138,6 +146,24 @@
         "defaultScreen": "general",
         "market": "forex",
         "showToolbar": true,
+        "colorTheme": "dark",
+        "locale": "en"
+      }
+      </script>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Cryptocurrency Market</h2></div>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
+      {
+        "width": "100%",
+        "height": 420,
+        "defaultColumn": "overview",
+        "screener_type": "crypto_mkt",
+        "displayCurrency": "USD",
         "colorTheme": "dark",
         "locale": "en"
       }

@@ -20,7 +20,15 @@
     { label: "SPX500", name: "SPX 500 — S&P 500", tv: "TVC:SPX", tickers: "SPX" },
     { label: "USOIL", name: "US Oil — WTI", tv: "TVC:USOIL", tickers: "USOIL" },
     { label: "BTCUSD", name: "Bitcoin / US Dollar", tv: "BITSTAMP:BTCUSD", tickers: "BTC" },
-    { label: "ETHUSD", name: "Ethereum / US Dollar", tv: "BITSTAMP:ETHUSD", tickers: "ETH" }
+    { label: "ETHUSD", name: "Ethereum / US Dollar", tv: "BITSTAMP:ETHUSD", tickers: "ETH" },
+    { label: "SOLUSD", name: "Solana / US Dollar", tv: "BINANCE:SOLUSDT", tickers: "SOL" },
+    { label: "XRPUSD", name: "XRP / US Dollar", tv: "BINANCE:XRPUSDT", tickers: "XRP" },
+    { label: "DOGEUSD", name: "Dogecoin / US Dollar", tv: "BINANCE:DOGEUSDT", tickers: "DOGE" },
+    { label: "ADAUSD", name: "Cardano / US Dollar", tv: "BINANCE:ADAUSDT", tickers: "ADA" },
+    { label: "LINKUSD", name: "Chainlink / US Dollar", tv: "BINANCE:LINKUSDT", tickers: "LINK" },
+    { label: "BNBUSD", name: "BNB / US Dollar", tv: "BINANCE:BNBUSDT", tickers: "BNB" },
+    { label: "LTCUSD", name: "Litecoin / US Dollar", tv: "BINANCE:LTCUSDT", tickers: "LTC" },
+    { label: "AVAXUSD", name: "Avalanche / US Dollar", tv: "BINANCE:AVAXUSDT", tickers: "AVAX" }
   ];
   var current = SYMBOLS[0];
 
@@ -168,7 +176,7 @@
     "forex":    { tickers: "EURUSD,GBPUSD,USDJPY", google: "forex EUR USD GBP" },
     "indices":  { tickers: "SPX,NDX,DJI", google: "stock market indices Dow Nasdaq" },
     "gold-oil": { tickers: "XAU,USOIL",    google: "gold oil price" },
-    "crypto":   { tickers: "BTC,ETH",      google: "bitcoin ethereum crypto" }
+    "crypto":   { tickers: "BTC,ETH,SOL,XRP,DOGE,ADA,LINK,BNB", google: "bitcoin ethereum solana xrp crypto" }
   };
   var currentNewsTab = "all";
   var newsList = document.getElementById("news-list");

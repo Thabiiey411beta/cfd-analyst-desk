@@ -77,6 +77,7 @@ Researched 2 Dec 2026 before building. Sources are linked in-line.
 | SPX500 | TVC:SPX | S&P 500 index |
 | USOIL | TVC:USOIL | WTI crude |
 | BTCUSD / ETHUSD | BITSTAMP:BTCUSD etc. | Spot crypto (no CFD feed on TV) |
+| SOL / XRP / DOGE / ADA / LINK / BNB / LTC / AVAX | BINANCE:SOLUSDT etc. | Most liquid USDT pairs; always resolve on TradingView |
 
 The chart allows symbol change, so any TradingView symbol can be typed in.
 
