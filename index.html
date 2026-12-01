@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CFD Analyst Desk — TradingView Charts, Pine Scripts &amp; Market News</title>
+<meta name="description" content="A free CFD analyst desk: live TradingView charts, trend-direction Pine Script indicators, economic calendar, screener and market news. Analysis only — not financial advice.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">▲▼</span>
+    <div>
+      <h1>CFD Analyst Desk</h1>
+      <p class="tagline">Charts · Trend direction · News — analysis only, never advice</p>
+    </div>
+  </div>
+  <div class="clockbox">
+    <div id="clock" class="clock">--:--:-- SAST</div>
+    <div id="sessions" class="sessions"></div>
+  </div>
+</header>
+
+<!-- Ticker tape -->
+<div class="panel tape">
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {
+      "symbols": [
+        { "proName": "OANDA:XAUUSD", "title": "Gold" },
+        { "proName": "FX:EURUSD", "title": "EUR/USD" },
+        { "proName": "FX:GBPUSD", "title": "GBP/USD" },
+        { "proName": "FX:USDJPY", "title": "USD/JPY" },
+        { "proName": "TVC:DJI", "title": "US30" },
+        { "proName": "NASDAQ:NDX", "title": "NAS100" },
+        { "proName": "TVC:SPX", "title": "SPX500" },
+        { "proName": "TVC:USOIL", "title": "US Oil" },
+        { "proName": "BITSTAMP:BTCUSD", "title": "Bitcoin" },
+        { "proName": "BITSTAMP:ETHUSD", "title": "Ethereum" }
+      ],
+      "colorTheme": "dark",
+      "isTransparent": true,
+      "displayMode": "adaptive",
+      "locale": "en"
+    }
+    </script>
+  </div>
+</div>
+
+<!-- Symbol switcher -->
+<nav class="symbols" aria-label="Instruments">
+  <span class="symbols-label">Instrument:</span>
+  <div id="symbol-buttons" class="symbol-buttons"></div>
+  <div class="custom-symbol">
+    <input id="custom-symbol-input" type="text" placeholder="Type a symbol, e.g. OANDA:EURUSD" aria-label="Custom TradingView symbol">
+    <button id="custom-symbol-btn" type="button">Load</button>
+  </div>
+</nav>
+
+<main class="grid">
+  <!-- Main chart -->
+  <section class="panel chart-panel">
+    <div class="panel-head">
+      <h2 id="chart-title">Gold — XAUUSD</h2>
+      <span class="hint">Chart is live. Search any symbol inside it, add indicators from the toolbar, or paste a Pine script below.</span>
+    </div>
+    <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>
+    <tv-advanced-chart id="tv-chart" symbol="OANDA:XAUUSD" interval="60" theme="dark" style="1" timezone="Africa/Johannesburg" allow_symbol_change="true"></tv-advanced-chart>
+    <div class="timeframes" id="timeframe-buttons">
+      <button type="button" data-tf="1">1m</button>
+      <button type="button" data-tf="5">5m</button>
+      <button type="button" data-tf="15">15m</button>
+      <button type="button" data-tf="60" class="active">1h</button>
+      <button type="button" data-tf="240">4h</button>
+      <button type="button" data-tf="D">1D</button>
+    </div>
+  </section>
+
+  <!-- Right rail: direction + symbol info -->
+  <aside class="rail">
+    <section class="panel">
+      <div class="panel-head"><h2>Direction — Technical Summary</h2></div>
+      <div id="ta-widget"></div>
+      <p class="fine">Buy / Sell summary from TradingView oscillators + moving averages. A second opinion, not a signal.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Symbol Info &amp; News</h2></div>
+      <div id="symbol-info-widget"></div>
+    </section>
+  </aside>
+
+  <!-- Market overview + screener -->
+  <section class="panel">
+    <div class="panel-head"><h2>Market Overview</h2></div>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+      {
+        "colorTheme": "dark",
+        "dateRange": "1D",
+        "showChart": true,
+        "locale": "en",
+        "width": "100%",
+        "height": "420",
+        "tabs": [
+          { "title": "Forex", "symbols": [
+            { "s": "FX:EURUSD" }, { "s": "FX:GBPUSD" }, { "s": "FX:USDJPY" },
+            { "s": "FX:AUDUSD" }, { "s": "FX:USDCAD" }, { "s": "FX:USDZAR" }
+          ]},
+          { "title": "Indices", "symbols": [
+            { "s": "TVC:DJI" }, { "s": "NASDAQ:NDX" }, { "s": "TVC:SPX" },
+            { "s": "TVC:UKX" }, { "s": "INDEX:DEU40" }, { "s": "JSE:J203" }
+          ]},
+          { "title": "Commodities", "symbols": [
+            { "s": "OANDA:XAUUSD" }, { "s": "OANDA:XAGUSD" }, { "s": "TVC:USOIL" },
+            { "s": "TVC:UKOIL" }, { "s": "TVC:NGAS" }
+          ]},
+          { "title": "Crypto", "symbols": [
+            { "s": "BITSTAMP:BTCUSD" }, { "s": "BITSTAMP:ETHUSD" }, { "s": "BINANCE:SOLUSDT" }
+          ]}
+        ]
+      }
+      </script>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Forex Screener</h2></div>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-screener.js" async>
+      {
+        "width": "100%",
+        "height": 420,
+        "defaultColumn": "overview",
+        "defaultScreen": "general",
+        "market": "forex",
+        "showToolbar": true,
+        "colorTheme": "dark",
+        "locale": "en"
+      }
+      </script>
+    </div>
+  </section>
+
+  <!-- Economic calendar -->
+  <section class="panel wide">
+    <div class="panel-head"><h2>Economic Calendar — what moves CFD markets</h2></div>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+      {
+        "colorTheme": "dark",
+        "isTransparent": false,
+        "width": "100%",
+        "height": 480,
+        "locale": "en",
+        "importanceFilter": "-1,0,1",
+        "countryFilter": "us,eu,gb,jp,au,ca,ch,cn,za"
+      }
+      </script>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="panel wide">
+    <div class="panel-head">
+      <h2>Market News</h2>
+      <span class="hint">Free feed, no key needed. Refreshes every 5 minutes.</span>
+    </div>
+    <div class="news-tabs" id="news-tabs">
+      <button type="button" data-news="all" class="active">All markets</button>
+      <button type="button" data-news="forex">Forex</button>
+      <button type="button" data-news="indices">Indices</button>
+      <button type="button" data-news="gold-oil">Gold &amp; Oil</button>
+      <button type="button" data-news="crypto">Crypto</button>
+    </div>
+    <div id="news-list" class="news-list"><p class="loading">Loading headlines…</p></div>
+    <p class="fine">Sources: InstNews free API (44 financial RSS sources) with Google News RSS fallback. Headlines link out to the original publisher.</p>
+  </section>
+
+  <!-- TradingView top stories -->
+  <section class="panel wide">
+    <div class="panel-head"><h2>TradingView Top Stories</h2></div>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+      {
+        "feedMode": "all_symbols",
+        "colorTheme": "dark",
+        "isTransparent": false,
+        "displayMode": "regular",
+        "width": "100%",
+        "height": 450,
+        "locale": "en"
+      }
+      </script>
+    </div>
+  </section>
+
+  <!-- Pine scripts -->
+  <section class="panel wide" id="pine">
+    <div class="panel-head">
+      <h2>Pine Script Indicators — direction &amp; trend changes</h2>
+      <span class="hint">Paste into TradingView → Pine Editor → Add to chart. Original Pine Script v6, written for this desk.</span>
+    </div>
+    <ol class="howto">
+      <li>Open the chart above (or tradingview.com) and click <strong>Pine Editor</strong> at the bottom.</li>
+      <li>Click <strong>Open → New indicator</strong>, select all the template text and delete it.</li>
+      <li>Press <strong>Copy script</strong> on one of the cards below and paste it in.</li>
+      <li>Press <strong>Add to chart</strong>. Tune the settings with the gear icon next to the indicator name.</li>
+      <li>To get alerts: right-click the chart → <strong>Add alert</strong> → Condition → pick the indicator's alert, e.g. “Trend flipped LONG”.</li>
+    </ol>
+
+    <div class="pine-grid">
+      <article class="pine-card">
+        <h3>1 · CFD Trend Direction Pro</h3>
+        <p>Supertrend + EMA 50/200 + ADX. The Supertrend line flips green/red, the background tints by trend strength, and a LONG / SHORT label fires on every confirmed flip. A dashboard table shows direction, ADX strength, price vs EMA 200 and the Supertrend level.</p>
+        <ul>
+          <li><strong>Direction:</strong> Supertrend flip (direction −1 = up, +1 = down)</li>
+          <li><strong>Filter:</strong> price above/below EMA 200, ADX ≥ 20 for “strong”</li>
+          <li><strong>Alerts:</strong> trend flipped LONG / SHORT</li>
+        </ul>
+        <div class="pine-actions">
+          <button type="button" class="copy-btn" data-pine="pine/trend-direction-pro.pine">Copy script</button>
+          <a class="raw-link" href="pine/trend-direction-pro.pine" target="_blank" rel="noopener">View raw file</a>
+        </div>
+        <pre class="pine-code" data-pine-src="pine/trend-direction-pro.pine">Loading script…</pre>
+      </article>
+
+      <article class="pine-card">
+        <h3>2 · CFD Trend Change Oscillator</h3>
+        <p>MACD histogram + RSI filter, built to catch the moment momentum changes direction. The histogram flips colour as momentum rises or falls, and a triangle marks the bar where the histogram crosses zero with RSI on the right side. Use it on the same chart as indicator 1: direction from 1, timing from 2.</p>
+        <ul>
+          <li><strong>Change signal:</strong> MACD histogram crosses zero, RSI &gt; 50 for up / &lt; 50 for down</li>
+          <li><strong>Confirmed bars only:</strong> no repainting on the close</li>
+          <li><strong>Alerts:</strong> direction change UP / DOWN</li>
+        </ul>
+        <div class="pine-actions">
+          <button type="button" class="copy-btn" data-pine="pine/trend-change-oscillator.pine">Copy script</button>
+          <a class="raw-link" href="pine/trend-change-oscillator.pine" target="_blank" rel="noopener">View raw file</a>
+        </div>
+        <pre class="pine-code" data-pine-src="pine/trend-change-oscillator.pine">Loading script…</pre>
+      </article>
+
+      <article class="pine-card">
+        <h3>3 · CFD Sessions &amp; ATR Bands</h3>
+        <p>ATR bands around price plus London / New York session shading. CFD volatility clusters around the opens — the shading shows when you are in a session, and the ATR bands show how far price normally travels. The table reads out live ATR and the current session.</p>
+        <ul>
+          <li><strong>Bands:</strong> close ± 1.5 × ATR(14)</li>
+          <li><strong>Sessions:</strong> London 07:00–16:00 UTC, New York 12:00–21:00 UTC</li>
+          <li><strong>Use:</strong> avoid chasing breakouts in off-hours chop</li>
+        </ul>
+        <div class="pine-actions">
+          <button type="button" class="copy-btn" data-pine="pine/cfd-session-volatility.pine">Copy script</button>
+          <a class="raw-link" href="pine/cfd-session-volatility.pine" target="_blank" rel="noopener">View raw file</a>
+        </div>
+        <pre class="pine-code" data-pine-src="pine/cfd-session-volatility.pine">Loading script…</pre>
+      </article>
+    </div>
+    <p class="fine">Pine Script is TradingView's language — these indicators run on TradingView only. They are lagging, trend-following tools: they describe what price has done, they do not predict it. No indicator removes the risk of leveraged CFDs.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>Risk warning:</strong> CFDs are leveraged products and can result in losses exceeding deposits. This desk is an educational analysis tool. Nothing here is financial advice, a recommendation, or a signal to trade. Always check your broker's spreads, swap and margin before trading a symbol you analysed here.</p>
+  <p>Charts, quotes, calendar and screener by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. News via the InstNews free API with Google News RSS fallback. Pine scripts are original work for this desk (Pine Script v6).</p>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
