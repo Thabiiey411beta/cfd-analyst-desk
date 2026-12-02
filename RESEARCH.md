@@ -131,3 +131,34 @@ Alerts — QuantNomad; Supertrend — KivancOzbilgic; Smart Money Concepts —
 LuxAlgo; Liquidity Sweep Pro — PROTRADER9; Range Filter — DonovanWall;
 Squeeze Momentum — LazyBear). The code is an original implementation, not a
 copy of any of them.
+
+## 7. Market Rhythm [Thomas] (script 5, third-party)
+
+- By Thomas-Sterling, published open-source under MPL-2.0 at
+  https://www.tradingview.com/script/U76wds1R-Market-Rhythm-Thomas/.
+  Fetched read-only from the Pine Editor; nothing was saved or published
+  on TradingView. Included with the author's MPL-2.0 header intact, as the
+  licence requires. Editor-verified: 557 lines (last code line 555).
+- What it does: range high/low of the prior 20 bars, breakout on a
+  confirmed close beyond the range (BO triangle markers), retest of the
+  broken level within 0.30× ATR with a close back through it in the
+  breakout direction on a confirmed bar, setup expiring after 15 bars,
+  BUY/SELL retest signals, fixed user-defined Entry + TP1/TP2/TP3 with
+  right-side labels, and a 2×8 dashboard — MARKET TREND from EMA 50/200,
+  MARKET PHASE (bull/bear breakout / in range), CURRENT PRICE, ENTRY,
+  TARGET 1/2/3. Four `alertcondition()` alerts (breakout + retest entry,
+  both directions) — each counts as its own alert slot, unlike the
+  unified webhook script's single `alert()`.
+- Default Entry/TP levels are gold prices (3620 / 3650 / 3690 / 3720).
+- Fetch history (why the file header says what it says): the first fetch
+  returned a different, shorter copy (~271 lines) that did not match the
+  script page's description — no EMA 50/200, no Market Phase, no Entry or
+  Target dashboard rows — and was discarded. The copy in the repo was
+  verified line by line against the editor and matches the published
+  description exactly. One placement fix was needed in the fetched copy:
+  the ENTRY / TP1 / TP2 / TP3 blocks of §13 arrived at column 0, outside
+  the `if barstate.islast` block, but they use startBar / endBar, which
+  are declared inside that block — at column 0 the script would not
+  compile ("Undeclared identifier"). They were indented inside the block,
+  the only placement where the script compiles and the levels draw. The
+  fix is documented in the file's header.

@@ -20,7 +20,7 @@ news. Analysis only — not financial advice, not a signal service, no trading.
 | Cryptocurrency Market | Sortable crypto screener (overview, performance, oscillators) — BTC, ETH, SOL, XRP, DOGE, ADA, LINK, BNB, LTC, AVAX and more |
 | Economic Calendar | High/medium/low impact events, US/EU/UK/JP/AU/CA/CH/CN/ZA |
 | Market News | Free InstNews API (44 financial RSS sources, no key) with Google News RSS fallback; tabs for forex, indices, gold & oil, crypto |
-| Pine Scripts | Four original Pine Script v6 indicators with copy buttons |
+| Pine Scripts | Five Pine Script v6 indicators with copy buttons (4 original + Market Rhythm by Thomas-Sterling) |
 
 ## Pine Script indicators (`pine/`)
 
@@ -41,6 +41,15 @@ news. Analysis only — not financial advice, not a signal service, no trading.
    volume), trigger (ATR trailing stop). Fires only at 4/4 confluence on a
    confirmed bar, and one `alert()` call sends one JSON payload — all
    `alert()` calls in a script count as a single TradingView alert.
+
+5. **Market Rhythm [Thomas]** (`market-rhythm-thomas.pine`)
+   Not ours — by Thomas-Sterling, MPL-2.0 open-source, fetched read-only
+   from the Pine Editor at https://www.tradingview.com/script/U76wds1R-Market-Rhythm-Thomas/
+   Range high/low (prior bars), confirmed breakout, retest (0.30× ATR,
+   15-bar wait, close in the breakout direction), BUY/SELL signals, fixed
+   Entry + TP1/TP2/TP3, 2×8 dashboard (EMA 50/200 trend, market phase,
+   current price, entry, targets). Default levels are gold prices
+   (3620 / 3650 / 3690 / 3720) — change them per symbol.
 
 ### Webhook automation (script 4)
 
@@ -124,6 +133,7 @@ pine/trend-direction-pro.pine
 pine/trend-change-oscillator.pine
 pine/cfd-session-volatility.pine
 pine/cfd-unified-webhook.pine
+pine/market-rhythm-thomas.pine
 RESEARCH.md                 what was researched before building, and why
 ```
 
