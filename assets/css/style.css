@@ -176,6 +176,17 @@ tv-advanced-chart {
 /* Pine scripts */
 .howto { margin: 0 0 16px; padding-left: 20px; color: var(--text); }
 .howto li { margin-bottom: 4px; }
+.webhook {
+  margin-top: 16px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.webhook h3 { margin: 0 0 8px; font-size: 15px; }
+.webhook ol { margin: 0 0 8px; padding-left: 20px; font-size: 13.5px; }
+.webhook li { margin-bottom: 4px; }
+.webhook .pine-code { margin-top: 8px; }
 .pine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
 .pine-card {
   background: var(--panel-2);

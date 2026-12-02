@@ -20,7 +20,7 @@ news. Analysis only — not financial advice, not a signal service, no trading.
 | Cryptocurrency Market | Sortable crypto screener (overview, performance, oscillators) — BTC, ETH, SOL, XRP, DOGE, ADA, LINK, BNB, LTC, AVAX and more |
 | Economic Calendar | High/medium/low impact events, US/EU/UK/JP/AU/CA/CH/CN/ZA |
 | Market News | Free InstNews API (44 financial RSS sources, no key) with Google News RSS fallback; tabs for forex, indices, gold & oil, crypto |
-| Pine Scripts | Three original Pine Script v6 indicators with copy buttons |
+| Pine Scripts | Four original Pine Script v6 indicators with copy buttons |
 
 ## Pine Script indicators (`pine/`)
 
@@ -35,6 +35,45 @@ news. Analysis only — not financial advice, not a signal service, no trading.
    ATR(14) bands around price + London (07:00–16:00 UTC) / New York
    (12:00–21:00 UTC) session shading. Shows when volatility clusters and how
    far price normally travels.
+4. **CFD Unified Webhook** (`cfd-unified-webhook.pine`)
+   All four pillars in one script: trend (Supertrend + EMA 200 + HTF
+   Supertrend bias), structure (confirmed BOS / CHoCH), liquidity (sweeps +
+   volume), trigger (ATR trailing stop). Fires only at 4/4 confluence on a
+   confirmed bar, and one `alert()` call sends one JSON payload — all
+   `alert()` calls in a script count as a single TradingView alert.
+
+### Webhook automation (script 4)
+
+1. Add the script to your chart, then **Alt+A** → Condition →
+   **"Any alert() function call"**. Frequency: **Once Per Bar Close**.
+2. Notifications tab → **Webhook URL** → paste your bridge URL. Test first
+   with https://webhook.site, then a paper-trading bridge — never straight
+   to live.
+3. The alert sends JSON like this:
+   ```json
+   {"event":"CFD_DESK_SIGNAL","ticker":"BINANCE:SOLUSDT","side":"LONG","price":142.35,"sl":140.12,"tp1":144.58,"tp2":146.81,"atr":1.49,"tf":"5","time":"2026-12-02 00:45","score":4}
+   ```
+   SL = 1.5× ATR, TP1 = 1.5× ATR, TP2 = 3× ATR (tunable in the script).
+4. **Testing checklist:** Day 1 — code on the chart, check markers match
+   the dashboard. Days 2–3 — point the webhook at an inspector and confirm
+   every JSON field parses inside TradingView's ~3s timeout. Days 4–7 —
+   forward-test on 1m–5m live data for a full week, compare webhook
+   timestamps against chart markers, then decide about capital.
+
+Facts that shape this setup (verified in TradingView's own alert docs):
+- `alert()` messages are built from script values with `str.format` — they
+  do **not** process `{{ticker}}` placeholders (those work in
+  `alertcondition()` messages and the alert dialog's Message field instead).
+- All `alert()` calls in one script = **one** alert slot. `alertcondition()`
+  calls each count separately and add to the plot count — that is why this
+  script uses `alert()` only.
+- TradingView halts alerts if more than 15 fire within 3 minutes.
+- Editing a script does **not** update an existing alert (alerts snapshot
+  the script). Delete and recreate the alert after any change.
+- Alerts expire (Plus plans: 60 days) — renew them or trades silently stop.
+- The native no-code multi-condition builder needs Plus/Premium and caps at
+  5 AND-only conditions; the Pine route works on any plan within your
+  plan's active-alert count.
 
 ### How to add a script to TradingView
 
@@ -84,6 +123,7 @@ assets/js/app.js            symbol switching, clock/sessions, news, pine loader
 pine/trend-direction-pro.pine
 pine/trend-change-oscillator.pine
 pine/cfd-session-volatility.pine
+pine/cfd-unified-webhook.pine
 RESEARCH.md                 what was researched before building, and why
 ```
 

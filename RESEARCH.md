@@ -88,3 +88,46 @@ The chart allows symbol change, so any TradingView symbol can be typed in.
   and the footer carries a leverage risk warning.
 - No API keys in the repo. News works keyless; a key-based provider can be
   added later in `assets/js/app.js` (`fetchInstNews`).
+
+## 6. Webhook automation (script 4)
+
+Verified against TradingView's own
+[Alerts FAQ](https://www.tradingview.com/pine-script-docs/faq/alerts/) and
+the [multi-condition alerts guide](https://fxnx.com/en/blog/tradingview-multi-condition-alerts-how-set-them-up):
+
+- **`alert()` = one alert.** Every `alert()` call in a script appears as a
+  single "Any alert() function call" option and counts as one alert slot,
+  however many calls the code has. `alertcondition()` calls each count
+  separately and add to the plot count — the unified script uses `alert()`
+  only, so four pillars cost one slot.
+- **`alert()` does not process `{{placeholders}}`.** Its message is a series
+  string built in code (`str.format` + `str.tostring`), so the JSON payload
+  is assembled from `syminfo.ticker`, `close`, ATR-derived levels and
+  `timeframe.period`. The `{{ticker}}` / `{{close}}` placeholders belong in
+  `alertcondition()` messages or the alert dialog's Message field.
+- **Once Per Bar Close + `barstate.isconfirmed`.** Both are needed: the
+  dialog frequency and the in-code gate. Anything else lets intrabar wicks
+  fire "ghost" webhooks that vanish when the candle closes.
+- **Frequency halt:** more than 15 alerts within 3 minutes and TradingView
+  halts further alerts. The 4/4 confluence gate is what keeps the script
+  under that ceiling.
+- **Snapshot behaviour:** creating an alert snapshots the script, its inputs
+  and the chart. Editing the script does not update the alert — delete and
+  recreate it.
+- **Expiry:** alerts expire (Plus plans: 60 days). Renew or they stop firing.
+- **Native builder limits:** the no-code multi-condition builder needs
+  Plus/Premium, caps at 5 conditions, AND-only, no OR logic, no
+  cross-symbol checks. The Pine route has none of those limits, but your
+  plan's active-alert count still applies.
+- **Webhook timeout ~3s:** the receiving bridge must answer fast or the
+  delivery fails.
+- **Repainting audit applied to script 4:** no `lookahead_on`, no unconfirmed
+  zigzag pivots (pivots come from confirmed `ta.pivothigh`/`ta.pivotlow`),
+  HTF data via `request.security(..., lookahead=barmerge.lookahead_off)`,
+  signals gated by `barstate.isconfirmed`.
+
+Concepts in script 4 (`pine/cfd-unified-webhook.pine`) are inspired by the named community scripts (UT Bot
+Alerts — QuantNomad; Supertrend — KivancOzbilgic; Smart Money Concepts —
+LuxAlgo; Liquidity Sweep Pro — PROTRADER9; Range Filter — DonovanWall;
+Squeeze Momentum — LazyBear). The code is an original implementation, not a
+copy of any of them.

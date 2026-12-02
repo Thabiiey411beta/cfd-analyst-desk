@@ -285,6 +285,36 @@
         </div>
         <pre class="pine-code" data-pine-src="pine/cfd-session-volatility.pine">Loading script…</pre>
       </article>
+
+      <article class="pine-card">
+        <h3>4 · CFD Unified Webhook — all four pillars, one alert</h3>
+        <p>Trend (Supertrend + EMA 200 + higher-timeframe Supertrend bias), market structure (confirmed BOS / CHoCH), liquidity (sweeps + volume) and a scalping trigger (ATR trailing stop) merged into one script. A signal fires only at 4/4 confluence on a confirmed bar, and a single <code>alert()</code> call sends one clean JSON payload — all <code>alert()</code> calls in a script count as one TradingView alert, so the whole desk costs a single alert slot.</p>
+        <ul>
+          <li><strong>Payload:</strong> ticker, side, price, SL, TP1, TP2, ATR, timeframe, time, score</li>
+          <li><strong>Non-repainting:</strong> <code>barstate.isconfirmed</code>, closed HTF bars only, confirmed pivots</li>
+          <li><strong>Alerts:</strong> one “Any alert() function call” alert, Once Per Bar Close</li>
+        </ul>
+        <div class="pine-actions">
+          <button type="button" class="copy-btn" data-pine="pine/cfd-unified-webhook.pine">Copy script</button>
+          <a class="raw-link" href="pine/cfd-unified-webhook.pine" target="_blank" rel="noopener">View raw file</a>
+        </div>
+        <pre class="pine-code" data-pine-src="pine/cfd-unified-webhook.pine">Loading script…</pre>
+      </article>
+    </div>
+
+    <div class="webhook">
+      <h3>Automate it — webhooks</h3>
+      <ol>
+        <li>Add script 4 to your chart.</li>
+        <li>Press <strong>Alt+A</strong> → Condition → <strong>“Any alert() function call”</strong>. Frequency: <strong>Once Per Bar Close</strong>.</li>
+        <li>Notifications tab → <strong>Webhook URL</strong> → paste your bridge URL. Test first with <a href="https://webhook.site" target="_blank" rel="noopener">webhook.site</a>, then a paper-trading bridge — never straight to live.</li>
+        <li>The alert sends this JSON:
+<pre class="pine-code">{"event":"CFD_DESK_SIGNAL","ticker":"BINANCE:SOLUSDT","side":"LONG","price":142.35,"sl":140.12,"tp1":144.58,"tp2":146.81,"atr":1.49,"tf":"5","time":"2026-12-02 00:45","score":4}</pre>
+        </li>
+        <li>Paper-test a full week on 1m–5m and compare live webhook timestamps against the chart markers before any real capital.</li>
+        <li>Remember: alerts expire (Plus plans: 60 days), and editing the script does <strong>not</strong> update an existing alert — delete it and create a new one after any change.</li>
+      </ol>
+      <p class="fine">TradingView halts alerts if more than 15 fire within 3 minutes, and your bridge must answer inside its ~3 second webhook timeout. Automated execution carries latency, rate-limit and slippage risk on top of market risk — test in simulation first.</p>
     </div>
     <p class="fine">Pine Script is TradingView's language — these indicators run on TradingView only. They are lagging, trend-following tools: they describe what price has done, they do not predict it. No indicator removes the risk of leveraged CFDs.</p>
   </section>
