@@ -198,7 +198,7 @@ tv-advanced-chart {
 .pine-card p { margin: 0 0 8px; font-size: 13.5px; }
 .pine-card ul { margin: 0 0 12px; padding-left: 18px; font-size: 13px; }
 .pine-card li { margin-bottom: 3px; }
-.pine-actions { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.pine-actions { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
 .copy-btn {
   background: var(--green);
   color: #062b27;
@@ -210,6 +210,36 @@ tv-advanced-chart {
   cursor: pointer;
 }
 .copy-btn.copied { background: var(--accent); color: #fff; }
+.add-chart-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.add-chart-btn.copied { background: var(--green); color: #062b27; }
+#pine-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+  background: #1a1f2e;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  max-width: 92vw;
+  z-index: 100;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+}
+#pine-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .raw-link { font-size: 13px; }
 .pine-code {
   margin: 0;

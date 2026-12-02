@@ -132,6 +132,20 @@ LuxAlgo; Liquidity Sweep Pro — PROTRADER9; Range Filter — DonovanWall;
 Squeeze Momentum — LazyBear). The code is an original implementation, not a
 copy of any of them.
 
+## 8. "Add to chart" button (every Pine card)
+
+- Each card has an **Add to chart** button next to Copy script. One click
+  copies the script and opens TradingView's chart / Pine Editor in a new
+  tab; a toast on the desk says: paste with Ctrl+V, then click Add to
+  chart in the editor.
+- Honest limit: TradingView's embedded chart widget has no API for loading
+  custom Pine code, so no web page can inject a script straight onto the
+  live chart — the button does the closest real thing (copy + open editor).
+  True one-click adding would need the four original scripts published on
+  TradingView (then they appear in the chart's Indicators dialog under
+  Favorites). Not done — publishing is public under the account that posts
+  it, so it waits on Newton's go-ahead.
+
 ## 7. Market Rhythm [Thomas] (script 5, third-party)
 
 - By Thomas-Sterling, published open-source under MPL-2.0 at

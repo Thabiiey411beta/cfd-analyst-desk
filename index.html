@@ -233,10 +233,9 @@
       <span class="hint">Paste into TradingView → Pine Editor → Add to chart. Original Pine Script v6, written for this desk.</span>
     </div>
     <ol class="howto">
-      <li>Open the chart above (or tradingview.com) and click <strong>Pine Editor</strong> at the bottom.</li>
-      <li>Click <strong>Open → New indicator</strong>, select all the template text and delete it.</li>
-      <li>Press <strong>Copy script</strong> on one of the cards below and paste it in.</li>
-      <li>Press <strong>Add to chart</strong>. Tune the settings with the gear icon next to the indicator name.</li>
+      <li>Press <strong>Add to chart</strong> on one of the cards below — it copies the script and opens TradingView's Pine Editor for you.</li>
+      <li>In the editor, click <strong>Open → New indicator</strong> (or just select all the template text) and press Ctrl+V to paste the script in.</li>
+      <li>Press <strong>Add to chart</strong> at the top right of the editor. Tune the settings with the gear icon next to the indicator name.</li>
       <li>To get alerts: right-click the chart → <strong>Add alert</strong> → Condition → pick the indicator's alert, e.g. “Trend flipped LONG”.</li>
     </ol>
 
@@ -251,6 +250,7 @@
         </ul>
         <div class="pine-actions">
           <button type="button" class="copy-btn" data-pine="pine/trend-direction-pro.pine">Copy script</button>
+          <button type="button" class="add-chart-btn" data-pine="pine/trend-direction-pro.pine">Add to chart</button>
           <a class="raw-link" href="pine/trend-direction-pro.pine" target="_blank" rel="noopener">View raw file</a>
         </div>
         <pre class="pine-code" data-pine-src="pine/trend-direction-pro.pine">Loading script…</pre>
@@ -266,6 +266,7 @@
         </ul>
         <div class="pine-actions">
           <button type="button" class="copy-btn" data-pine="pine/trend-change-oscillator.pine">Copy script</button>
+          <button type="button" class="add-chart-btn" data-pine="pine/trend-change-oscillator.pine">Add to chart</button>
           <a class="raw-link" href="pine/trend-change-oscillator.pine" target="_blank" rel="noopener">View raw file</a>
         </div>
         <pre class="pine-code" data-pine-src="pine/trend-change-oscillator.pine">Loading script…</pre>
@@ -281,6 +282,7 @@
         </ul>
         <div class="pine-actions">
           <button type="button" class="copy-btn" data-pine="pine/cfd-session-volatility.pine">Copy script</button>
+          <button type="button" class="add-chart-btn" data-pine="pine/cfd-session-volatility.pine">Add to chart</button>
           <a class="raw-link" href="pine/cfd-session-volatility.pine" target="_blank" rel="noopener">View raw file</a>
         </div>
         <pre class="pine-code" data-pine-src="pine/cfd-session-volatility.pine">Loading script…</pre>
@@ -296,6 +298,7 @@
         </ul>
         <div class="pine-actions">
           <button type="button" class="copy-btn" data-pine="pine/cfd-unified-webhook.pine">Copy script</button>
+          <button type="button" class="add-chart-btn" data-pine="pine/cfd-unified-webhook.pine">Add to chart</button>
           <a class="raw-link" href="pine/cfd-unified-webhook.pine" target="_blank" rel="noopener">View raw file</a>
         </div>
         <pre class="pine-code" data-pine-src="pine/cfd-unified-webhook.pine">Loading script…</pre>
@@ -311,6 +314,7 @@
         </ul>
         <div class="pine-actions">
           <button type="button" class="copy-btn" data-pine="pine/market-rhythm-thomas.pine">Copy script</button>
+          <button type="button" class="add-chart-btn" data-pine="pine/market-rhythm-thomas.pine">Add to chart</button>
           <a class="raw-link" href="pine/market-rhythm-thomas.pine" target="_blank" rel="noopener">View raw file</a>
           <a class="raw-link" href="https://www.tradingview.com/script/U76wds1R-Market-Rhythm-Thomas/" target="_blank" rel="noopener">Original on TradingView</a>
         </div>
@@ -341,6 +345,7 @@
   <p>Charts, quotes, calendar and screener by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. News via the InstNews free API with Google News RSS fallback. Pine scripts are original work for this desk (Pine Script v6).</p>
 </footer>
 
+<div id="pine-toast" role="status" aria-live="polite"></div>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

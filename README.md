@@ -20,7 +20,7 @@ news. Analysis only — not financial advice, not a signal service, no trading.
 | Cryptocurrency Market | Sortable crypto screener (overview, performance, oscillators) — BTC, ETH, SOL, XRP, DOGE, ADA, LINK, BNB, LTC, AVAX and more |
 | Economic Calendar | High/medium/low impact events, US/EU/UK/JP/AU/CA/CH/CN/ZA |
 | Market News | Free InstNews API (44 financial RSS sources, no key) with Google News RSS fallback; tabs for forex, indices, gold & oil, crypto |
-| Pine Scripts | Five Pine Script v6 indicators with copy buttons (4 original + Market Rhythm by Thomas-Sterling) |
+| Pine Scripts | Five Pine Script v6 indicators with copy buttons + "Add to chart" (copies the script and opens TradingView's Pine Editor — one paste puts it on the live chart) |
 
 ## Pine Script indicators (`pine/`)
 

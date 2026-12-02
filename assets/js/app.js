@@ -345,6 +345,40 @@
     });
   });
 
+  /* Add to chart: TradingView's embedded chart cannot take Pine code
+     directly, so this does the closest real thing in one click — copy the
+     script and open the Pine Editor, where one paste + "Add to chart"
+     puts it on the live chart. */
+  var toastEl = document.getElementById("pine-toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 7000);
+  }
+
+  document.querySelectorAll(".add-chart-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var src = btn.dataset.pine;
+      var pre = btn.closest(".pine-card").querySelector("pre.pine-code");
+      function go(text) {
+        copyText(text, btn);
+        window.open("https://www.tradingview.com/chart/", "_blank", "noopener");
+        showToast("Script copied — in the Pine Editor press Ctrl+V to paste, then click Add to chart.");
+      }
+      if (pre && pre.textContent && pre.textContent.indexOf("Loading") !== 0 &&
+          pre.textContent.indexOf("Could not load") !== 0) {
+        go(pre.textContent);
+      } else {
+        fetch(src).then(function (r) { return r.text(); }).then(go).catch(function () {
+          showToast("Could not load the script — open the raw file link and copy it from there.");
+        });
+      }
+    });
+  });
+
   loadPine();
   renderSideWidgets();
 })();
